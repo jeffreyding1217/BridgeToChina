@@ -1,5 +1,5 @@
 /* ======================================================================
-   Bridge to China — Supabase connection
+   PandaPrep Initiative — Supabase connection
    ======================================================================
    This is the ONLY file that holds your connection settings.
    Every page loads it, so you only ever update your keys here.

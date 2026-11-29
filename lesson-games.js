@@ -1,4 +1,4 @@
-/* Bridge to China: digital interactive games for the 10-minute game slide.
+/* PandaPrep Initiative: digital interactive games for the 10-minute game slide.
    Everything is click / tap on the shared screen. No paper, no drawing.
    BTC_GAMES.html(topic) -> markup; BTC_GAMES.wire(rootEl, topic) -> makes it work.
    Built only from the lesson's own vocabulary and practice sentences. */

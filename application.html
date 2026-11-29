@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Volunteer Application — Bridge to China</title>
+<title>Volunteer Application — PandaPrep Initiative</title>
 <script src="supabase.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>')</script>
 <style>
-  .btc-logo{border-radius:50%;background:#fff;object-fit:contain;flex:none;display:inline-block;vertical-align:middle;}
+  .btc-logo{border-radius:50%;background:transparent;object-fit:contain;flex:none;display:inline-block;vertical-align:middle;}
   :root{
     --bg:#ffffff; --bg-tint:#f5faf8; --bg-tint-2:#eef6f2; --blue:#1e4e8c; --blue-deep:#133761;
     --green:#1f8a5f; --green-deep:#146a48; --amber:#f2a73b; --ink:#132436; --ink-soft:#4a5c6b; --line:#dfe7e4;
@@ -94,7 +94,7 @@
 <body>
 
 <div class="topbar">
-  <a href="index.html" class="brand"><img class="btc-logo" src="logo.png" alt="" width="34" height="34"> Bridge to China</a>
+  <a href="index.html" class="brand"><img class="btc-logo" src="logo.png" alt="" width="34" height="34"> PandaPrep Initiative</a>
   <div class="who">Logged in as <b id="whoEmail">—</b> &nbsp;·&nbsp; <a href="#" id="logoutLink">Log Out</a></div>
 </div>
 
@@ -219,7 +219,7 @@
     return `
       <div class="card">
         <h1>Become a Volunteer</h1>
-        <p class="lead">Thank you for your interest in volunteering with Bridge to China. Volunteers help students improve their English while taking part in real cultural exchange.</p>
+        <p class="lead">Thank you for your interest in volunteering with PandaPrep Initiative. Volunteers help students improve their English while taking part in real cultural exchange.</p>
         <p class="lead" style="margin-bottom:12px;">Creating your account was step one — here's the rest of the process:</p>
         <ol class="step-list">
           <li>Creating your account ✓</li>
@@ -289,7 +289,7 @@
             <div class="field"><label class="req">Parent / guardian email</label><input type="text" id="g_email" value="${v('guardian_email')}"></div>
             <div class="field"><label>Phone (optional)</label><input type="text" id="g_phone" value="${v('guardian_phone')}"></div>
           </div>
-          <label class="consent-row"><input type="checkbox" id="g_consent" ${app.guardian_consent ? 'checked' : ''}><span>My parent/guardian knows I am applying and agrees to me volunteering with Bridge to China. <span style="color:#d93025">*</span></span></label>
+          <label class="consent-row"><input type="checkbox" id="g_consent" ${app.guardian_consent ? 'checked' : ''}><span>My parent/guardian knows I am applying and agrees to me volunteering with PandaPrep Initiative. <span style="color:#d93025">*</span></span></label>
         </div>
         <div class="field"><label class="req">Short Biography</label><textarea id="f_bio" data-min="3" placeholder="Write at least 3 full sentences about yourself.">${v('bio')}</textarea><div class="help">Shown on your public volunteer profile once approved.</div></div>
         <div id="profileMsg" class="status-msg"></div>

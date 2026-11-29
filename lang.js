@@ -1,4 +1,4 @@
-/* Bridge to China — language layer for the student pages.
+/* PandaPrep Initiative — language layer for the student pages.
    Student pages are written as "English · 中文" pairs. In Chinese mode this script removes the English
    and keeps only the Chinese, so students read a fully Chinese page. Strings that exist only in English
    (error messages, etc.) are translated with the DICT / RULES tables below. Nothing is machine-translated at runtime. */
@@ -9,7 +9,7 @@
   if (param === 'zh' || param === 'en') { try { localStorage.setItem('btc_lang', param); } catch (e) {} }
   var pref = (param === 'zh' || param === 'en') ? param : null;
   var CJK = /[㐀-鿿＀-￯　-〿]/;
-  var KEEP = ['Bridge to China', 'VooV Meeting', 'VooV', 'GMT+8', 'WeChat', 'QQ'];
+  var KEEP = ['PandaPrep Initiative', 'VooV Meeting', 'VooV', 'GMT+8', 'WeChat', 'QQ'];
   var DICT = window.BTC_DICT = {
     'Please log in.': '请先登录。',
     'Messaging is not set up yet.': '消息功能暂未开通。',

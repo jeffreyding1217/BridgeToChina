@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Volunteer Service Certificate · Bridge to China</title>
+<title>Volunteer Service Certificate · PandaPrep Initiative</title>
 <script src="supabase.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>')</script>
 <style>
@@ -45,7 +45,7 @@
   document.getElementById('cHours').textContent = hrs.toFixed(1).replace(/\.0$/, '') + (hrs === 1 ? ' hour' : ' hours');
   document.getElementById('cLessons').textContent = data.approved_lessons + (data.approved_lessons === 1 ? ' lesson' : ' lessons') + ' reported and approved by program administrators';
   document.getElementById('cRange').textContent = data.first_date ? 'From ' + fmt(data.first_date) + ' to ' + fmt(data.last_date) : '';
-  document.getElementById('cNote').textContent = 'Issued ' + new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) + '. Hours are based on lesson reports reviewed by Bridge to China administrators. This certificate reflects the records at the time of issue.';
+  document.getElementById('cNote').textContent = 'Issued ' + new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) + '. Hours are based on lesson reports reviewed by PandaPrep Initiative administrators. This certificate reflects the records at the time of issue.';
   msg.style.display = 'none'; document.getElementById('cert').style.display = 'block';
 })();
 </script></body></html>

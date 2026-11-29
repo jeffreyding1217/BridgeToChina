@@ -172,6 +172,7 @@
   </main>
 </div>
 
+<script src="lesson-games.js"></script>
 <script>
 /* ---------------- Content data ---------------- */
 /* helper: T(title, summary, warm[4], vocab["word|中文|example"x8], [intro, forms["a|b"], mistakes["wrong|right"], tip], practice["q|a"x8], [scenario, setup, phrases[], prompts[]], [gameName, how[], gamePrompts[]], homework) */
@@ -216,7 +217,7 @@ T("Numbers, Dates, and Time","Count, say dates and tell the time.",
   ["It is three half.|It’s half past three.","March five.|March fifth.","I get up on 7.|I get up at 7.","Fifteen and fifty sound the same.|Say them clearly: fif-TEEN / FIF-ty."],
   "Teen = stress at the end (thir-TEEN). Ty = stress at the start (THIR-ty)."],
  ["Say the number: 14|fourteen","Say the number: 40|forty","Say the ordinal: 3rd|third","It’s 7:30. Say it.|It’s half past seven.","It’s 6:15. Say it.|It’s a quarter past six.","Say the date: 12/10 (month/day)|December tenth","I get up ___ 6:30. (at / on)|at","My birthday is ___ June 3rd. (in / on)|on"],
- ["What time is it?","The student asks the teacher for times, dates and phone numbers. Then swap.",["What time is it?","It’s ___.","What’s the date today?","When is your birthday?","My number is ___."],["Say 5 times from the clock.","Say 3 important dates in your year.","Give your phone number slowly."]],
+ ["What time is it?","The student asks the teacher for times, dates and phone numbers. Then swap.",["What time is it?","It’s ___.","What’s the date today?","When is your birthday?","My number is ___."],["The teacher types 5 times in the chat. Say each one aloud.","Say 3 important dates in your year.","Give your phone number slowly."]],
  ["Bingo or Number Dictation",["The teacher says numbers; the student writes them.","Then the student says numbers for the teacher.","Mix teens and tens (13 / 30) to listen carefully."],["13 / 30","15 / 50","March 3rd","6:45","August 22nd","1,000"]],
  "Write the dates of 5 events in your life (birthday, family birthdays, a holiday). Write the full sentence each time."),
 
@@ -228,9 +229,9 @@ T("Family Members and Relationships","Talk about your family and who is who.",
   ["He have two sisters.|He has two sisters.","My family have four people.|There are four people in my family.","She is my mother sister.|She is my mother’s sister.","I have a elder brother.|I have an older brother."],
   "older / younger = comparing ages. Say “my older brother”, not “my elder brother”, in everyday talk."],
  ["My father’s brother is my ___.|uncle","He ___ two sisters. (have / has)|has","There ___ five people in my family. (is / are)|are","This is my mother’s mother. She is my ___.|grandmother","Make it possessive: the brother of Tom|Tom’s brother","I ___ a younger sister. (have / has)|have","Her ___ is my uncle’s child. (cousin / aunt)|cousin","Fix: “My family have three people.”|There are three people in my family."],
- ["My family tree","The student draws a simple family tree (on paper or screen) and explains each person to the teacher.",["This is my ___.","He / She is ___ years old.","He / She works as ___.","I live with ___.","We often ___ together."],["Describe 5 family members.","Teacher asks 3 questions about them.","Tell one thing you do with your family."]],
+ ["My family tree","The student explains their family to the teacher, person by person, from memory.",["This is my ___.","He / She is ___ years old.","He / She works as ___.","I live with ___.","We often ___ together."],["Describe 5 family members.","Teacher asks 3 questions about them.","Tell one thing you do with your family."]],
  ["Guess Who",["Describe a family member without saying their name: “She is my mother’s sister.”","The other guesses: “Is she your aunt?”","Play 5 rounds each."],["my father’s father","my mother’s brother","my uncle’s son","my sister’s son","my father’s wife"]],
- "Draw your family tree and write 6 sentences about it."),
+ "Write 6 sentences about the people in your family (name, age, job, and one thing you do together)."),
 
 T("Colors, Shapes, and Sizes","Describe things with color, shape and size.",
  ["What is your favorite color?","What color is your bag?","Is your room big or small?","What shapes can you see around you?"],
@@ -240,7 +241,7 @@ T("Colors, Shapes, and Sizes","Describe things with color, shape and size.",
   ["a car red|a red car","two reds apples|two red apples","It is a color blue.|It is blue.","a very big-big box|a very big box"],
   "Think of colors as describing words: the color word goes right before the thing."],
  ["a ___ car. (red / car red)|red","The ball is a ___. (circle / triangle)|circle","Opposite of “big”|small","a ___ ball. (big red / red big)|big red","What color is the sun? (describe)|It’s yellow.","Put in order: apple / a / red|a red apple","The door is a ___. (square / rectangle)|rectangle","Fix: “She has hairs long.”|She has long hair."],
- ["Describe the room","The student describes the objects in their room (color, shape, size). The teacher draws or guesses.",["It’s a ___ and ___ ___.","What color is it?","It’s very big / small.","It’s on the ___.","I can see a ___."],["Describe 6 things in your room.","Teacher draws one thing from your description.","Ask the teacher about their favorite color."]],
+ ["Describe the room","The student describes the objects in their room (color, shape, size). The teacher guesses what each one is.",["It’s a ___ and ___ ___.","What color is it?","It’s very big / small.","It’s on the ___.","I can see a ___."],["Describe 6 things in your room.","Teacher guesses one thing from your description.","Ask the teacher about their favorite color."]],
  ["I Spy",["Say “I spy with my little eye something ___.” (a color or shape)","The other guesses “Is it the ___?”","Play 6 rounds, then swap."],["something red","something round","something small","something square","something blue and tall"]],
  "Describe 6 things in your bedroom: color, shape and size in each sentence."),
 
@@ -396,7 +397,7 @@ T("Prepositions of Place and Direction","Say where things are and how to get the
   ["I live at Beijing.|I live in Beijing.","She is in the bus stop.|She is at the bus stop.","The cat is in the table.|The cat is on the table.","It’s next the school.|It’s next to the school."],
   "Picture it: AT = a point  ON = a surface  IN = a space."],
  ["I live ___ Shanghai. (in / at)|in","The book is ___ the table. (on / in)|on","She waits ___ the bus stop. (at / on)|at","The bank is ___ the school and the park. (between / near)|between","Turn ___ at the corner. (left / lefting)|left","The shop is ___ the station. (opposite / opposite to)|opposite","Say: it is beside the school|It’s next to the school.","Fix: “She is in the bus stop.”|She is at the bus stop."],
- ["Find the way","Using a simple map (drawn on screen), the student asks for and gives directions.",["Excuse me, where is the ___?","Go straight.","Turn left / right at the corner.","It’s next to / opposite the ___.","Thank you!"],["Ask for directions to 3 places.","Give directions from the school to the park.","Describe where you live."]],
+ ["Find the way","Using a map on the shared screen (any map app works), the student asks for and gives directions.",["Excuse me, where is the ___?","Go straight.","Turn left / right at the corner.","It’s next to / opposite the ___.","Thank you!"],["Ask for directions to 3 places.","Give directions from the school to the park.","Describe where you live."]],
  ["Hide and Find",["The teacher hides a small object in view of the camera.","The student asks: “Is it on the shelf? Is it under the desk?”","Guess in 8 questions. Swap."],["Is it on the…?","Is it in the…?","Is it behind the…?","Is it next to the…?","Is it under the…?"]],
  "Describe your bedroom in 8 sentences, using 6 different prepositions."),
 
@@ -458,7 +459,7 @@ T("Asking for and Giving Directions","Find your way politely.",
   ["Where is the station? (to a stranger)|Could you tell me where the station is?","Turn to left.|Turn left.","It is in front the bank.|It is in front of the bank.","You go straight on the street.|Go straight along the street."],
   "In polite questions, the word order is like a statement: where the station is (not where is the station)."],
  ["Could you tell me where the station ___? (is / is it)|is","Turn ___ at the corner. (left / to left)|left","It’s in front ___ the bank. (of / at)|of","Go ___ along this street. (straight / straightly)|straight","It’s two ___ away. (blocks / block)|blocks","It’s opposite ___ park. (the / a)|the","Make it polite: “Where is the bank?”|Could you tell me where the bank is?","Fix: “Turn to right.”|Turn right."],
- ["Lost in the city","The student is a tourist who is lost. The teacher gives directions from a map. Then swap.",["Excuse me, could you tell me …?","How far is it?","Is it far from here?","Go straight until …","Thanks, that’s very helpful."],["Ask for 3 directions.","Give 3 directions from memory.","Describe your way to school."]],
+ ["Lost in the city","The student is a tourist who is lost. The teacher gives directions using a map app on the shared screen. Then swap.",["Excuse me, could you tell me …?","How far is it?","Is it far from here?","Go straight until …","Thanks, that’s very helpful."],["Ask for 3 directions.","Give 3 directions from memory.","Describe your way to school."]],
  ["Map Challenge",["The teacher gives directions step by step.","The student draws the route and says where they end up.","Check together. Swap."],["Go straight for two blocks.","Turn left at the traffic light.","It’s on your right.","Walk past the bank.","You’re at the park."]],
  "Write directions from your home to your school or a shop (8 sentences)."),
 
@@ -590,7 +591,7 @@ T("Giving Instructions and Explaining Processes","Explain how to do things step 
   ["First, you should to put the water.|First, put the water in the pot.","Don’t to touch it.|Don’t touch it.","Then, you putting the rice.|Then, put the rice in.","After that, you can added salt.|After that, you can add salt."],
   "Imperatives don’t need a subject or to: Put, Add, Open, Close, Wait."],
  ["___ the box. (Open / Opens)|Open","___ touch it! (Don’t / Not)|Don’t","First, boil water. ___, add the rice. (Then / Before)|Then","Make ___ it’s hot. (sure / sure that)|sure","You need ___ stir it. (to / for)|to","___ , serve the food. (Finally / Before)|Finally","Make it an instruction: you open the door|Open the door.","Fix: “Don’t to touch it.”|Don’t touch it."],
- ["How do I…?","The student explains a process (cook a dish, set up an app, play a game) to the teacher, who asks questions.",["First, you need ___.","Then ___.","Make sure ___.","Be careful not to ___.","That’s it!"],["Explain 1 process in 8 steps.","Teacher follows and asks questions.","Draw the steps to check."]],
+ ["How do I…?","The student explains a process (cook a dish, set up an app, play a game) to the teacher, who asks questions.",["First, you need ___.","Then ___.","Make sure ___.","Be careful not to ___.","That’s it!"],["Explain 1 process in 8 steps.","Teacher follows and asks questions.","Teacher repeats the steps back to check."]],
  ["Simon Says Instructions",["The teacher gives instructions; the student follows.","If it starts with “Simon says”, do it.","Then swap and give your own."],["Touch your nose.","Stand up.","Write your name.","Close your eyes.","Hold up two fingers."]],
  "Write instructions for making your favorite food or using an app (10 steps)."),
 
@@ -796,7 +797,7 @@ T("Media Literacy and Misinformation","Evaluate sources and spot fake news.",
   ["believe to the news|believe the news","There is a lot of fake news are.|There is a lot of fake news.","He claims me that …|He claims that …","I doubt it is true that.|I doubt that it is true."],
   "Fake news is uncountable: there is a lot of fake news."],
  ["The article ___ that it cures illness. (claims / claim)|claims","There is no ___ that it works. (evidence / evidences)|evidence","Check ___ the source is reliable. (whether / that if)|whether","It ___ that the story is false. (appears / appear)|appears","There ___ a lot of fake news. (is / are)|is","Don’t ___ everything you read. (believe / believe to)|believe","Make cautious: “It’s false.”|It seems to be false.","Fix: “There are a lot of fake news.”|There is a lot of fake news."],
- ["Fact-check it","The teacher shows a suspicious headline. The student checks the source, the evidence and the date, and decides if it’s credible.",["Who wrote it?","What is the evidence?","Other sources say …","It seems / appears …","I wouldn’t share this because …"],["Evaluate 3 headlines.","Explain how to spot clickbait.","Give 4 tips for checking sources."]],
+ ["Fact-check it","The teacher shares a suspicious headline on screen. The student checks the source, the evidence and the date, and decides if it’s credible.",["Who wrote it?","What is the evidence?","Other sources say …","It seems / appears …","I wouldn’t share this because …"],["Evaluate 3 headlines.","Explain how to spot clickbait.","Give 4 tips for checking sources."]],
  ["True or False?",["The teacher reads 6 claims (some true, some false).","The student says ‘likely true / likely false’ and why.","Discuss how to check each."],["Humans only use 10% of their brains.","Honey never spoils.","Lightning never strikes twice.","Goldfish have a 3-second memory.","Water boils at 100°C at sea level."]],
  "Write a short guide: ‘How to spot fake news’ (200 words)."),
 
@@ -930,9 +931,9 @@ T("Parts of a House and Furniture","Name parts of a house and furniture and say 
   ["There have a table.|There is a table.","There is two chairs.|There are two chairs.","The lamp is in the table.|The lamp is on the table.","Have a window in my room.|There is a window in my room."],
   "Use there is for one thing and there are for more than one: there is a bed, there are two chairs."],
  ["There ___ a sofa in the room. (is / are)|is","There ___ three windows. (is / are)|are","The book is ___ the table. (on / in)|on","The cat is ___ the bed. (under / at)|under","Make a question: there / a / door|Is there a door?","Fix: “There have a bed.”|There is a bed.","Where do you sleep?|I sleep in the bed.","Answer: “Is there a sofa in your home?”|Yes, there is. / No, there isn’t."],
- ["Describe my home","The student describes their home to the teacher, who draws it and asks questions.",["My home has ___ rooms.","There is a ___ in the ___.","The ___ is next to the ___.","I like my ___.","What about your home?"],["Describe your bedroom in 5 sentences.","Ask the teacher about their home.","Say where one object is."]],
+ ["Describe my home","The student describes their home to the teacher, who asks questions about it.",["My home has ___ rooms.","There is a ___ in the ___.","The ___ is next to the ___.","I like my ___.","What about your home?"],["Describe your bedroom in 5 sentences.","Ask the teacher about their home.","Say where one object is."]],
  ["Draw and Describe",["The student describes a room.","The teacher draws what is described.","Compare the drawing with the student’s idea."],["There is a bed next to the window.","There are two chairs.","The lamp is on the table.","There is a sofa.","The door is next to the bed."]],
- "Draw your room and write 6 sentences with there is / there are."),
+ "Write 6 sentences about your room with there is / there are."),
 
 T("Rooms and Household Objects","Name rooms and objects in a home and say what we do in each room.",
  ["What is your favorite room?","What do you do in the kitchen?","Where do you do your homework?","What is in your bedroom?"],
@@ -978,9 +979,9 @@ T("Places Around Town","Name places in a town and say what people do there.",
   ["I go to library.|I go to the library.","I buy food in supermarket.|I buy food at the supermarket.","There have a park.|There is a park.","I go at the bank.|I go to the bank."],
   "Say go to the park, go to the library. Use at for what we do there: read at the library."],
  ["I go ___ the park. (to / at)|to","I read ___ the library. (at / to)|at","We eat at a ___. (restaurant / bank)|restaurant","The ___ helps sick people. (hospital / museum)|hospital","There ___ a bank near my home. (is / are)|is","Where do you send a letter?|At the post office.","Make a question: where / you / go|Where do you go?","Fix: “I go to library.”|I go to the library."],
- ["Town map","The student draws a small map and tells the teacher where each place is.",["There is a ___.","It is next to the ___.","I go there to ___.","Is there a ___ near here?","Yes, there is."],["Name 5 places.","Say what you do at 2 of them.","Ask the teacher about their town."]],
+ ["Town map","The student tells the teacher where each place in their town is, and where it is in relation to other places.",["There is a ___.","It is next to the ___.","I go there to ___.","Is there a ___ near here?","Yes, there is."],["Name 5 places.","Say what you do at 2 of them.","Ask the teacher about their town."]],
  ["Where Am I?",["Say what you do. The other guesses the place.","Example: I borrow books. Where am I?","Swap roles."],["I borrow books.","I see sick people.","I buy food.","I send letters.","I see old things."]],
- "Draw a map of your town and write 6 sentences about it."),
+ "Write 6 sentences about your town with there is / there are."),
 
 T("Days of the Week and Months","Say the days and months and talk about your week and birthday.",
  ["What day is today?","What is your favorite day?","When is your birthday?","What do you do on weekends?"],
@@ -1134,7 +1135,7 @@ T("Singular and Plural Nouns","Make plurals correctly and use is / are with them
   ["two book|two books","three boxs|three boxes","two childs|two children","one mans|one man"],
   "Irregular plurals have no rule: man → men, woman → women, child → children, foot → feet, tooth → teeth."],
  ["One book, two ___. (books / bookes)|books","One box, two ___. (boxes / boxs)|boxes","One child, two ___. (children / childs)|children","One man, two ___. (men / mans)|men","The children ___ happy. (are / is)|are","Plural of baby:|babies","Plural of foot:|feet","Fix: “two book”|two books"],
- ["Count and say","The student counts objects in a picture and says the singular and plural.",["There is one ___.","There are three ___.","How many ___ are there?","It’s one ___. They are two ___.","Let’s count!"],["Count 6 things.","Make 4 plurals.","Ask the teacher a how many question."]],
+ ["Count and say","The teacher types a noun in the chat. The student says the singular, the plural and a sentence.",["There is one ___.","There are three ___.","How many ___ are there?","It’s one ___. They are two ___.","Let’s count!"],["Count 6 things.","Make 4 plurals.","Ask the teacher a how many question."]],
  ["Plural Race",["The teacher says a singular noun.","The student says the plural.","Play 10 rounds. Correct = 1 point."],["book","box","child","man","tooth"]],
  "Write 10 singular nouns and their plurals, then use 5 in sentences."),
 
@@ -1158,7 +1159,7 @@ T("Using A, An, and The","Use a, an and the correctly.",
   ["I have a apple.|I have an apple.","She is a engineer.|She is an engineer.","I see sun.|I see the sun.","I like the dogs. (in general)|I like dogs."],
   "Look at the sound, not the letter: an hour (h is silent), a university (starts with “you”)."],
  ["I have ___ apple. (a / an)|an","She goes to ___ university. (a / an)|a","___ sun is hot. (A / The)|The","I have a dog. ___ dog is big. (A / The)|The","It takes ___ hour. (a / an)|an","I like ___ . (dogs / the dogs)|dogs","Say: an ___ (vowel).|an apple","Fix: “She is a engineer.”|She is an engineer."],
- ["Describe the picture","The student describes a picture with a and the: first-time things get a / an, then the.",["There is a ___.","The ___ is ___.","I see an ___.","The ___ is next to the ___.","It’s a nice picture."],["Describe 6 things.","Use a, an and the.","Ask the teacher about something in the picture."]],
+ ["Describe the picture","The teacher shares a picture on screen (any photo from the internet). The student describes it with a and the: first-time things get a / an, then the.",["There is a ___.","The ___ is ___.","I see an ___.","The ___ is next to the ___.","It’s a nice picture."],["Describe 6 things.","Use a, an and the.","Ask the teacher about something in the picture."]],
  ["A, An, or The?",["The teacher says a noun.","The student says a, an or the and the noun.","Explain why."],["apple","sun","hour","university","book"]],
  "Write a short story of 6 sentences using a, an and the."),
 
@@ -1241,7 +1242,7 @@ T("Describing Objects Using Adjectives","Describe things using size, shape, colo
   ["a box big|a big box","two reds balls|two red balls","The ball is a round.|The ball is round.","It’s make of wood.|It’s made of wood."],
   "Adjectives never take -s and come before the noun: two big boxes (not two bigs boxes)."],
  ["It is a ___ ball. (round / rounds)|round","Two ___ boxes. (big / bigs)|big","A ___ table. (wooden / wood)|wooden","The pillow is ___. (soft / hard)|soft","Order: box / big / a|a big box","What is a bottle made of?|plastic","Make a sentence: red / ball / a / round|a round red ball","Fix: “a box big”|a big box"],
- ["Mystery object","The teacher hides an object in a bag. The student asks questions about it using adjectives and guesses.",["Is it big or small?","Is it soft or hard?","What color is it?","What is it made of?","I think it’s a ___."],["Ask 5 questions.","Describe an object so the teacher can guess it.","Use 3 adjectives in one sentence."]],
+ ["Mystery object","The teacher secretly thinks of an object. The student asks questions about it using adjectives and guesses.",["Is it big or small?","Is it soft or hard?","What color is it?","What is it made of?","I think it’s a ___."],["Ask 5 questions.","Describe an object so the teacher can guess it.","Use 3 adjectives in one sentence."]],
  ["Describe and Guess",["Pick an object in the room.","Describe it with 3 adjectives.","The other person guesses."],["It’s round and red.","It’s small and shiny.","It’s soft and white.","It’s wooden and big.","It’s long and thin."]],
  "Describe 5 objects in your home with 3 adjectives each."),
 
@@ -1518,9 +1519,9 @@ T("Describing Graphs, Charts, and Data","Describe trends and compare data in gra
   ["The sales increased to 20 from 10.|Sales rose from 10 to 20.","It rise.|It rose.","It was a sharp increased.|There was a sharp increase.","The most higher.|The highest."],
   "Increase / rise can be a verb (sales increased) or a noun (there was an increase). Use from … to … for the change."],
  ["Sales ___ from 10 to 20. (rose / raised)|rose","There was a sharp ___. (increase / increased)|increase","It peaked ___ 50. (at / in)|at","Sales are ___ than last year. (higher / more high)|higher","It remained ___. (stable / stably)|stable","Say: went down slowly|fell slowly","Fix: “The most higher.”|The highest.","Describe: 10 → 5|It fell from 10 to 5."],
- ["Describe a chart","The student describes a simple chart (e.g. monthly temperatures). The teacher asks questions about the trends.",["The graph shows ___.","It rose from ___ to ___.","It peaked in ___.","Compared to ___, ___.","Overall, ___."],["Describe a line graph.","Compare 2 bars.","Summarize in one sentence."]],
+ ["Describe a chart","The teacher shares a simple chart on screen (any chart from the internet). The student describes it and the teacher asks questions about the trends.",["The graph shows ___.","It rose from ___ to ___.","It peaked in ___.","Compared to ___, ___.","Overall, ___."],["Describe a line graph.","Compare 2 bars.","Summarize in one sentence."]],
  ["Chart Quiz",["Draw a simple chart.","The other describes it.","Check accuracy."],["Temperature rose.","Sales fell sharply.","It stayed the same.","It peaked in July.","It dropped slightly."]],
- "Write a paragraph describing a graph or chart of your own data (e.g. hours of sleep per day)."),
+ "Write a paragraph describing your own data as if it were a chart (e.g. hours of sleep each day, rising, falling, peaking)."),
 
 T("News Reports and Summarizing Information","Summarize news stories using who, what, where, when and why.",
  ["Do you read the news?","Where do you get news?","What was the last news you heard?","Do you trust the news?"],
@@ -1648,12 +1649,12 @@ const LEVEL_INFO = {
 };
 
 const planSteps = [
-  ["0–5 min","Conversation Warm-Up","Simple questions about their day, hobbies and family. Full sentences. Correct gently."],
-  ["5–10 min","Vocabulary Building","Learn 8 words. Meaning, example, then the student makes their own sentences."],
-  ["10–15 min","Grammar & Sentence Structure","One grammar idea. Review the examples, then practice together."],
-  ["15–23 min","Speaking Practice","A real-life roleplay. The student speaks, not reads."],
-  ["23–27 min","Interactive Game","A short game that uses today’s language."],
-  ["27–30 min","Review & Wrap-Up","What did we learn? One thing the student remembers. Homework."],
+  ["0–3 min","Conversation Warm-Up","Ask about their day, hobbies, school and family. Full sentences. Gently correct mistakes."],
+  ["3–8 min","Vocabulary Building","Introduce 6 new words with meanings and examples. The student makes their own sentences."],
+  ["8–13 min","Grammar & Sentence Structure","One grammar idea. Review the examples, then the student practices on their own."],
+  ["13–18 min","Speaking Practice","A real-life roleplay or discussion: ordering food, traveling, meeting someone, shopping. Natural conversation, not reading."],
+  ["18–28 min","Interactive Game","10 minutes. Share your screen and play the digital game with today’s vocabulary and grammar. The student explains each answer in English."],
+  ["28–30 min","Review & Wrap-Up","Review 2–3 things learned. Ask what was easiest and hardest. Assign a small homework task."],
 ];
 
 const icebreakers = [
@@ -1709,7 +1710,7 @@ const lessons = [
     sub: "First-session welcome, teacher introduction, and level check." },
   ...topics.map((t, i) => ({
     id: i + 1, label: `Lesson ${i+1}`, title: t.title, slides: topicSlides(t),
-    sub: t.level + " · 30-minute lesson: warm-up, vocabulary, language focus, practice, speaking, game, wrap-up.",
+    sub: t.level + " · 30-minute lesson: warm-up 3 · vocabulary 5 · grammar 5 · speaking 5 · game 10 · wrap-up 2.",
   })),
 ];
 
@@ -1782,13 +1783,13 @@ function titleSlideHTML(s){
 }
 
 const SEG = {
-  warm:  ['0–5 MIN · CONVERSATION WARM-UP', '#1f8a5f'],
-  vocab: ['5–10 MIN · VOCABULARY BUILDING', '#1e4e8c'],
-  rule:  ['10–15 MIN · GRAMMAR & SENTENCE STRUCTURE', '#f2a73b'],
-  drill: ['10–15 MIN · GRAMMAR PRACTICE', '#f2a73b'],
-  speak: ['15–23 MIN · SPEAKING PRACTICE', '#1f8a5f'],
-  game:  ['23–27 MIN · INTERACTIVE GAME', '#1e4e8c'],
-  wrap:  ['27–30 MIN · REVIEW & WRAP-UP', '#1f8a5f'],
+  warm:  ['0–3 MIN · CONVERSATION WARM-UP', '#1f8a5f'],
+  vocab: ['3–8 MIN · VOCABULARY BUILDING', '#1e4e8c'],
+  rule:  ['8–13 MIN · GRAMMAR & SENTENCE STRUCTURE', '#f2a73b'],
+  drill: ['8–13 MIN · GRAMMAR PRACTICE', '#f2a73b'],
+  speak: ['13–18 MIN · SPEAKING PRACTICE', '#1f8a5f'],
+  game:  ['18–28 MIN · INTERACTIVE GAME', '#1e4e8c'],
+  wrap:  ['28–30 MIN · REVIEW & WRAP-UP', '#1f8a5f'],
 };
 const E = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function head(key, title, topic){
@@ -1829,12 +1830,12 @@ function vocabSlideHTML(s){
         ${beginner ? '' : '<button class="clear-btn" id="zhBtn" style="margin-top:0.3em;">Show Chinese · 显示中文</button>'}
       </div>
       <div class="card" style="flex:1; padding:0.5em 1em;">
-        ${s.topic.vocab.map(([w,zh,ex]) => `
+        ${s.topic.vocab.slice(0,6).map(([w,zh,ex]) => `
           <div style="display:grid; grid-template-columns: ${beginner ? '1.3fr 0.9fr 3fr' : '1.3fr 3fr'}; gap:0.8em; padding:0.42em 0; border-bottom:1px solid var(--line); align-items:baseline;" class="vrow">
             <b style="color:var(--blue-deep);">${E(w)}</b><span class="zhcol" style="color:var(--ink-soft); ${zhStyle}">${E(zh)}</span><span>${E(ex)}</span>
           </div>`).join('')}
       </div>
-      <div style="margin-top:0.5em; font-size:0.78em; color:var(--ink-soft);">Now the student makes their own sentence with each word.</div>
+      <div style="margin-top:0.5em; font-size:0.78em; color:var(--ink-soft);">The student makes their own sentence with each word.</div>
     </div>`;
 }
 
@@ -1866,14 +1867,14 @@ function drillSlideHTML(s){
         <button class="clear-btn" id="ansBtn" style="margin-top:0.3em;">Show answers (teacher)</button>
       </div>
       <div class="card" style="flex:1; padding:0.6em 1.1em;">
-        ${s.topic.practice.map(([q,a],i) => `
+        ${s.topic.practice.slice(0,6).map(([q,a],i) => `
           <div style="display:flex; gap:0.7em; padding:0.4em 0; border-bottom:1px solid var(--line); align-items:baseline;">
             <b style="color:var(--green-deep); width:1.4em;">${i+1}.</b>
             <span style="flex:1;">${E(q)}</span>
             <span class="ans" style="visibility:hidden; color:var(--green-deep); font-weight:700;">${E(a)}</span>
           </div>`).join('')}
       </div>
-      <div style="font-size:0.8em; color:var(--ink-soft); margin-top:0.5em;">Student answers aloud first. Fix mistakes together, then say the full sentence again.</div>
+      <div style="font-size:0.8em; color:var(--ink-soft); margin-top:0.5em;">The student practices alone first and answers aloud. Fix mistakes together, then say the full sentence again.</div>
     </div>`;
 }
 
@@ -1898,21 +1899,10 @@ function speakSlideHTML(s){
 }
 
 function gameSlideHTML(s){
-  const g = s.topic.game;
   return `
-    <div class="slide light">
-      ${head('game', 'Game: ' + g.name, s.topic)}
-      <div class="two-col" style="grid-template-columns: 1.2fr 1fr;">
-        <div class="card tintbg">
-          <h4>HOW TO PLAY</h4>
-          ${g.how.map((x,i) => `<div style="display:flex; gap:0.7em; margin-bottom:0.7em;"><span class="ib-num" style="width:1.7em;height:1.7em;">${i+1}</span><span style="font-size:0.95em;">${E(x)}</span></div>`).join('')}
-          <div style="font-size:0.8em; color:var(--ink-soft);">Everything in English during the game!</div>
-        </div>
-        <div class="card">
-          <h4 style="color:#1e4e8c;">IDEAS TO USE</h4>
-          ${g.prompts.map(x => `<div style="margin-bottom:0.4em; font-size:0.92em;">• ${E(x)}</div>`).join('')}
-        </div>
-      </div>
+    <div class="slide light" id="gameSlide">
+      ${head('game', 'Game Time: ' + s.topic.title, s.topic)}
+      ${window.BTC_GAMES ? BTC_GAMES.html(s.topic) : '<p>Games are loading…</p>'}
     </div>`;
 }
 
@@ -1924,10 +1914,10 @@ function wrapSlideHTML(s){
       <div class="two-col">
         <div class="card">
           <h4>REVIEW TOGETHER</h4>
-          <div class="question-row"><span class="chk" data-chk="rv0"></span><span>Say the 8 new words again</span></div>
+          <div class="question-row"><span class="chk" data-chk="rv0"></span><span>Say the 6 new words again</span></div>
           <div class="question-row"><span class="chk" data-chk="rv1"></span><span>Say the grammar rule in your own words</span></div>
           <div class="question-row"><span class="chk" data-chk="rv2"></span><span>Fix one common mistake</span></div>
-          <div class="question-row"><span class="chk" data-chk="rv3"></span><span>Student shares one thing they learned</span></div>
+          <div class="question-row"><span class="chk" data-chk="rv3"></span><span>Ask: what was easiest? What was hardest?</span></div>
         </div>
         <div class="card">
           <h4 style="color:#1e4e8c;">HOMEWORK</h4>
@@ -2124,6 +2114,7 @@ function render(){
   const s = l.slides[currentSlide];
   stage.innerHTML = slideHTML(s);
   wireInputs();
+  if (s.type === 'game' && window.BTC_GAMES) { try { BTC_GAMES.wire(stage.querySelector('#gameSlide'), s.topic); } catch(e){ console.error(e); } }
   counter.textContent = `Slide ${currentSlide + 1} of ${l.slides.length}`;
   lessonTitle.textContent = `${l.label}: ${l.title}`;
   lessonSub.textContent = l.sub;

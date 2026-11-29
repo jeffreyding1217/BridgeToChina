@@ -17,7 +17,7 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 
 // Your website's address (where these pages live). Confirmation emails send people back here.
 // If you ever rename the GitHub repository or move hosts, change this one line.
-const SITE_URL = "https://jeffreyding1217.github.io/BridgeToChina/";
+const SITE_URL = "https://pandaprepinitiative.org/";
 function pageUrl(name) {
   const base = SITE_URL ? SITE_URL.replace(/\/?$/, "/") : new URL(".", window.location.href).href;
   return base + name;

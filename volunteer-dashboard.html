@@ -10,7 +10,7 @@
   .btc-logo{border-radius:50%;background:transparent;object-fit:contain;flex:none;display:inline-block;vertical-align:middle;}
   :root{
     --bg:#ffffff; --bg-tint:#fdf6ee; --bg-tint-2:#f8ebdf; --blue:#d03a27; --blue-deep:#8a2418;
-    --green:#1f8a5f; --green-deep:#146a48; --amber:#f2a73b; --ink:#2a1d1b; --ink-soft:#5c4a46; --line:#ecdfd6;
+    --green:#e0553f; --green-deep:#b52c1a; --amber:#f2a73b; --ink:#2a1d1b; --ink-soft:#5c4a46; --line:#ecdfd6;
     --font-display:Georgia,'Songti SC','Noto Serif SC',serif; --font-body:system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; --font-mono:ui-monospace,SFMono-Regular,Consolas,'Courier New',monospace;
   }
   *{ box-sizing:border-box; }
@@ -75,7 +75,7 @@
   .match-form{ display:grid; grid-template-columns:1fr 1fr; gap:12px 16px; margin-top:16px; padding-top:16px; border-top:1px solid var(--line); }
   .match-form label{ display:block; font-size:.78rem; font-weight:700; color:var(--ink-soft); margin-bottom:4px; }
   .match-form input{ width:100%; padding:9px 12px; border:1.5px solid var(--line); border-radius:9px; font-family:inherit; font-size:.88rem; background:var(--bg-tint); }
-  .mf-msg{ font-size:.82rem; margin-top:8px; } .mf-msg.err{ color:#a3312a; } .mf-msg.ok{ color:var(--green-deep); }
+  .mf-msg{ font-size:.82rem; margin-top:8px; } .mf-msg.err{ color:#a3312a; } .mf-msg.ok{ color:#146a48; }
   .minor-note{ background:#fdf1e0; border-left:4px solid var(--amber); padding:10px 14px; border-radius:8px; font-size:.84rem; color:#7a5314; margin-top:12px; line-height:1.55; }
   @media (max-width:760px){ .match-form{ grid-template-columns:1fr; } }
 </style>
@@ -409,7 +409,7 @@
       list.innerHTML = items.length ? items.map(h => `<div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff;">
           <b>${esc(h.topic)}</b> <span style="font-size:.8rem;color:var(--ink-soft);">· due ${esc(fmtDue(h.due_date))} (China time)</span>
           <div style="font-size:.85rem;color:var(--ink-soft);margin-top:4px;white-space:pre-wrap;">${esc(h.prompt)}</div>
-          ${h.answer ? '<div style="margin-top:8px;"><span style="font-size:.78rem;font-weight:700;color:' + (h.late ? '#b25a00' : 'var(--green)') + ';">' + (h.late ? 'Submitted late' : 'Submitted') + '</span><div style="white-space:pre-wrap;margin-top:4px;padding:8px 10px;background:var(--bg-tint);border-radius:8px;">' + esc(h.answer) + '</div></div>' : '<div style="margin-top:8px;font-size:.82rem;font-weight:700;color:#b25a00;">Not submitted yet</div>'}
+          ${h.answer ? '<div style="margin-top:8px;"><span style="font-size:.78rem;font-weight:700;color:' + (h.late ? '#b25a00' : '#1f8a5f') + ';">' + (h.late ? 'Submitted late' : 'Submitted') + '</span><div style="white-space:pre-wrap;margin-top:4px;padding:8px 10px;background:var(--bg-tint);border-radius:8px;">' + esc(h.answer) + '</div></div>' : '<div style="margin-top:8px;font-size:.82rem;font-weight:700;color:#b25a00;">Not submitted yet</div>'}
         </div>`).join('') : '<div style="font-size:.85rem;color:var(--ink-soft);">No homework assigned yet.</div>';
       if (SUGGEST[i]) SUGGEST[i](items);
       return data;

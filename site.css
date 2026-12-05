@@ -5,8 +5,8 @@
     --bg-tint-2: #f8ebdf;
     --blue: #d03a27;
     --blue-deep: #8a2418;
-    --green: #1f8a5f;
-    --green-deep: #146a48;
+    --green:#e0553f;
+    --green-deep:#b52c1a;
     --amber: #f2a73b;
     --ink: #2a1d1b;
     --ink-soft: #5c4a46;
@@ -213,10 +213,10 @@
   }
   .value-pill .ic{ width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1rem; }
   .value-pill:nth-child(1) .ic{ background:#fdeee9; color: var(--blue); }
-  .value-pill:nth-child(2) .ic{ background:#e7f5ee; color: var(--green); }
+  .value-pill:nth-child(2) .ic{ background:#fdeee9; color: var(--green); }
   .value-pill:nth-child(3) .ic{ background:#fdf1e0; color: var(--amber); }
   .value-pill:nth-child(4) .ic{ background:#fdeee9; color: var(--blue); }
-  .value-pill:nth-child(5) .ic{ background:#e7f5ee; color: var(--green); }
+  .value-pill:nth-child(5) .ic{ background:#fdeee9; color: var(--green); }
 
   /* How it works - tabs */
   .tabs{ display:flex; gap: 10px; margin-bottom: 40px; }
@@ -252,7 +252,7 @@
     font-size:1.3rem; margin-bottom: 16px;
   }
   .why-card:nth-child(3n+1) .why-ic{ background:#fdeee9; }
-  .why-card:nth-child(3n+2) .why-ic{ background:#e7f5ee; }
+  .why-card:nth-child(3n+2) .why-ic{ background:#fdeee9; }
   .why-card:nth-child(3n+3) .why-ic{ background:#fdf1e0; }
   .why-card h4{ font-family: var(--font-body); font-weight:700; font-size:1.03rem; color: var(--ink); }
   .why-card p{ margin-top:8px; font-size:0.9rem; color: var(--ink-soft); }

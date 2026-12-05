@@ -7,7 +7,7 @@
 <style>
   .btc-logo{border-radius:50%;background:transparent;object-fit:contain;flex:none;display:inline-block;vertical-align:middle;}
   :root{
-    --blue:#d03a27; --blue-deep:#8a2418; --green:#1f8a5f; --green-deep:#146a48;
+    --blue:#d03a27; --blue-deep:#8a2418; --green:#e0553f; --green-deep:#b52c1a;
     --amber:#f2a73b; --ink:#2a1d1b; --ink-soft:#5c4a46; --line:#ecdfd6; --tint:#fdf6ee;
   }
   *{ box-sizing:border-box; }
@@ -1665,7 +1665,7 @@ const icebreakers = [
 ];
 
 const levelBands = [
-  { band: "Beginner", color: "#1f8a5f", note: "START HERE", questions: [
+  { band: "Beginner", color: "#e0553f", note: "START HERE", questions: [
     "Can say the alphabet and count to 20", 'Can answer "What is your name?" and "How old are you?"',
     "Knows basic colors, numbers, and family words", 'Can form a simple sentence: "I am a student."',
     "Understands simple yes/no questions" ] },
@@ -1763,7 +1763,7 @@ function fieldRowHTML(fields){
 }
 
 function titleSlideHTML(s){
-  const iconColor = s.badge.includes('Lesson 0') ? '#f2a73b' : '#1f8a5f';
+  const iconColor = s.badge.includes('Lesson 0') ? '#f2a73b' : '#e0553f';
   return `
     <div class="slide dark">
       <div class="eyebrow" style="color:${s.badge.includes('Lesson 0')?'#f2a73b':'#7fd9b2'}">${s.badge.toUpperCase()}</div>
@@ -1783,13 +1783,13 @@ function titleSlideHTML(s){
 }
 
 const SEG = {
-  warm:  ['0–3 MIN · CONVERSATION WARM-UP', '#1f8a5f'],
+  warm:  ['0–3 MIN · CONVERSATION WARM-UP', '#e0553f'],
   vocab: ['3–8 MIN · VOCABULARY BUILDING', '#d03a27'],
   rule:  ['8–13 MIN · GRAMMAR & SENTENCE STRUCTURE', '#f2a73b'],
   drill: ['8–13 MIN · GRAMMAR PRACTICE', '#f2a73b'],
-  speak: ['13–18 MIN · SPEAKING PRACTICE', '#1f8a5f'],
+  speak: ['13–18 MIN · SPEAKING PRACTICE', '#e0553f'],
   game:  ['18–28 MIN · INTERACTIVE GAME', '#d03a27'],
-  wrap:  ['28–30 MIN · REVIEW & WRAP-UP', '#1f8a5f'],
+  wrap:  ['28–30 MIN · REVIEW & WRAP-UP', '#e0553f'],
 };
 const E = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function head(key, title, topic){
@@ -1987,7 +1987,7 @@ function levelCheckSlideHTML(s){
 }
 
 function introWrapSlideHTML(){
-  const bands = [["Beginner","#1f8a5f"],["Beginner-High","#3e8f6b"],["Intermediate","#d03a27"],["Intermediate-High","#f2a73b"],["Advanced","#b5651d"]];
+  const bands = [["Beginner","#e8806d"],["Beginner-High","#e0553f"],["Intermediate","#b8301f"],["Intermediate-High","#f2a73b"],["Advanced","#7a1d14"]];
   return `
     <div class="slide tint">
       <div class="eyebrow">WRAP-UP</div>

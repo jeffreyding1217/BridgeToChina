@@ -13,7 +13,7 @@ window.BTC_AV_EDIT = (function(){
   .cal-body{display:grid;grid-template-columns:84px repeat(7,1fr);}
   .cal-gut{position:relative;}
   .cal-gut span{position:absolute;right:8px;font-size:.7rem;color:var(--ink-soft);transform:translateY(-50%);white-space:nowrap;}
-  .cal-off{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,#e6e9ec,#e6e9ec 6px,#d9dde1 6px,#d9dde1 12px);pointer-events:none;opacity:.95;}
+  .cal-off{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,#efe6df,#efe6df 6px,#e6dcd5 6px,#e6dcd5 12px);pointer-events:none;opacity:.95;}
   .cal-gut small{display:block;color:#8a96a3;font-size:.62rem;}
   .cal-col{position:relative;border-left:1px solid var(--line);cursor:crosshair;touch-action:pan-y;}
   .cal-blk{position:absolute;left:3px;right:3px;background:var(--green);color:#fff;border-radius:8px;font-size:.72rem;font-weight:700;padding:4px 24px 4px 6px;box-sizing:border-box;overflow:hidden;cursor:grab;touch-action:none;box-shadow:0 1px 4px rgba(0,0,0,.2);}

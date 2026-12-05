@@ -7,11 +7,11 @@
 <style>
   .btc-logo{border-radius:50%;background:transparent;object-fit:contain;flex:none;display:inline-block;vertical-align:middle;}
   :root{
-    --blue:#1e4e8c; --blue-deep:#133761; --green:#1f8a5f; --green-deep:#146a48;
-    --amber:#f2a73b; --ink:#132436; --ink-soft:#4a5c6b; --line:#dfe7e4; --tint:#f5faf8;
+    --blue:#d03a27; --blue-deep:#8a2418; --green:#1f8a5f; --green-deep:#146a48;
+    --amber:#f2a73b; --ink:#2a1d1b; --ink-soft:#5c4a46; --line:#ecdfd6; --tint:#fdf6ee;
   }
   *{ box-sizing:border-box; }
-  body{ margin:0; font-family:system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; background:#eef3f2; color:var(--ink); }
+  body{ margin:0; font-family:system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; background:#fdf6ee; color:var(--ink); }
   input, textarea{ font-family:system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; }
 
   .topbar{
@@ -22,7 +22,7 @@
   .brand .mark{ width:28px; height:28px; border-radius:7px; background:linear-gradient(135deg,var(--blue),var(--green)); display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; }
   .back-dash{ color:#fff; text-decoration:none; font-weight:700; font-size:0.82rem; padding:6px 14px; border-radius:999px; background:rgba(255,255,255,.18); white-space:nowrap; margin-right:6px; }
   .back-dash:hover{ background:rgba(255,255,255,.3); }
-  .topbar .hint{ font-size:0.78rem; color:#bcd0e4; }
+  .topbar .hint{ font-size:0.78rem; color:#efc4ba; }
 
   .app{ display:grid; grid-template-columns: 290px 1fr; min-height: calc(100vh - 56px); }
 
@@ -49,7 +49,7 @@
 
   .stage{
     position:relative; width:100%; aspect-ratio: 16/9; background:#fff; border-radius:12px;
-    overflow:hidden; box-shadow: 0 16px 40px rgba(19,36,54,0.18); border:1px solid var(--line);
+    overflow:hidden; box-shadow: 0 16px 40px rgba(60,25,20,0.18); border:1px solid var(--line);
   }
   .stage:fullscreen{ border-radius:0; aspect-ratio:unset; }
   .slide{ position:absolute; inset:0; padding: 4.2% 4.6%; display:flex; flex-direction:column; font-size: clamp(9px, 1.15vw, 20px); }
@@ -62,18 +62,18 @@
   .slide h1{ font-family:Georgia,'Songti SC','Noto Serif SC',serif; font-weight:700; font-size:2.6em; line-height:1.08; margin:0 0 0.3em; color:var(--blue-deep); }
   .slide.dark h1{ color:#fff; }
   .slide .meta{ font-size:1.05em; color: var(--ink-soft); margin-bottom: 0.8em; }
-  .slide.dark .meta{ color:#d7e4ee; }
+  .slide.dark .meta{ color:#f6dcd5; }
 
   .field-row{ display:flex; gap: 2.2em; margin-top:auto; padding-top: 1em; flex-wrap:wrap; }
   .field{ flex:1; min-width: 110px; }
-  .field label{ display:block; font-family:ui-monospace,SFMono-Regular,Consolas,'Courier New',monospace; font-size:0.68em; font-weight:700; letter-spacing:0.08em; color:#9fb3c8; margin-bottom:0.4em; }
+  .field label{ display:block; font-family:ui-monospace,SFMono-Regular,Consolas,'Courier New',monospace; font-size:0.68em; font-weight:700; letter-spacing:0.08em; color:#e6c1b8; margin-bottom:0.4em; }
   .field input{
-    width:100%; background:transparent; border:none; border-bottom:1.5px solid #44608a; color:#fff;
+    width:100%; background:transparent; border:none; border-bottom:1.5px solid #c9857a; color:#fff;
     font-size:1.05em; padding:0.25em 0.1em; outline:none;
   }
-  .field input::placeholder{ color:#5e7ba3; }
+  .field input::placeholder{ color:#d9a99f; }
   .slide.light .field label, .slide.tint .field label{ color:var(--ink-soft); }
-  .slide.light .field input, .slide.tint .field input{ border-bottom-color:#c7d3d0; color:var(--ink); }
+  .slide.light .field input, .slide.tint .field input{ border-bottom-color:#e6d6cb; color:var(--ink); }
   .field input:focus{ border-bottom-color:var(--amber); }
 
   .icon-circle{
@@ -96,7 +96,7 @@
   .flow-item span{ color:var(--ink-soft); font-size:0.82em; }
 
   .line-input{
-    width:100%; border:none; border-bottom:1.5px dashed #c7d3d0; background:transparent; padding:0.4em 0.1em;
+    width:100%; border:none; border-bottom:1.5px dashed #e6d6cb; background:transparent; padding:0.4em 0.1em;
     font-size:0.95em; color:var(--ink); outline:none; margin-bottom:0.9em;
   }
   .line-input:focus{ border-bottom-color:var(--blue); border-bottom-style:solid; }
@@ -1669,7 +1669,7 @@ const levelBands = [
     "Can say the alphabet and count to 20", 'Can answer "What is your name?" and "How old are you?"',
     "Knows basic colors, numbers, and family words", 'Can form a simple sentence: "I am a student."',
     "Understands simple yes/no questions" ] },
-  { band: "Intermediate", color: "#1e4e8c", note: "IF BEGINNER PASSES", questions: [
+  { band: "Intermediate", color: "#d03a27", note: "IF BEGINNER PASSES", questions: [
     "Can describe daily routine using present simple", "Can talk about a past event using past tense",
     'Can ask and answer "Why" and "How" questions', "Uses connecting words: and, but, because",
     "Can hold a short back-and-forth conversation" ] },
@@ -1771,7 +1771,7 @@ function titleSlideHTML(s){
       <div class="meta">Level: ${s.level} &nbsp;·&nbsp; Duration: 30 minutes</div>
       <div style="display:flex; align-items:center; gap:0.8em; margin-bottom:1.2em;">
         <span class="icon-circle" style="background:${iconColor}">${currentLesson}</span>
-        <span style="font-style:italic; color:#c7d6e6; font-size:0.95em;">${s.note}</span>
+        <span style="font-style:italic; color:#f0cfc7; font-size:0.95em;">${s.note}</span>
       </div>
       ${fieldRowHTML([
         {id:'volunteer', label:'Volunteer Name'},
@@ -1784,11 +1784,11 @@ function titleSlideHTML(s){
 
 const SEG = {
   warm:  ['0–3 MIN · CONVERSATION WARM-UP', '#1f8a5f'],
-  vocab: ['3–8 MIN · VOCABULARY BUILDING', '#1e4e8c'],
+  vocab: ['3–8 MIN · VOCABULARY BUILDING', '#d03a27'],
   rule:  ['8–13 MIN · GRAMMAR & SENTENCE STRUCTURE', '#f2a73b'],
   drill: ['8–13 MIN · GRAMMAR PRACTICE', '#f2a73b'],
   speak: ['13–18 MIN · SPEAKING PRACTICE', '#1f8a5f'],
-  game:  ['18–28 MIN · INTERACTIVE GAME', '#1e4e8c'],
+  game:  ['18–28 MIN · INTERACTIVE GAME', '#d03a27'],
   wrap:  ['28–30 MIN · REVIEW & WRAP-UP', '#1f8a5f'],
 };
 const E = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1890,7 +1890,7 @@ function speakSlideHTML(s){
           ${sp.phrases.map(x => `<div style="margin-bottom:0.4em; font-size:0.92em;">• ${E(x)}</div>`).join('')}
         </div>
         <div class="card">
-          <h4 style="color:#1e4e8c;">YOUR TASKS</h4>
+          <h4 style="color:#d03a27;">YOUR TASKS</h4>
           ${sp.prompts.map((x,i) => `<div style="display:flex; gap:0.6em; margin-bottom:0.5em; font-size:0.92em;"><span class="chk" data-chk="sp${i}"></span><span>${E(x)}</span></div>`).join('')}
           <div style="font-size:0.78em; color:var(--ink-soft); margin-top:0.6em;">Encourage the student to speak on their own, not read from a script.</div>
         </div>
@@ -1920,7 +1920,7 @@ function wrapSlideHTML(s){
           <div class="question-row"><span class="chk" data-chk="rv3"></span><span>Ask: what was easiest? What was hardest?</span></div>
         </div>
         <div class="card">
-          <h4 style="color:#1e4e8c;">HOMEWORK</h4>
+          <h4 style="color:#d03a27;">HOMEWORK</h4>
           <div style="font-size:0.98em; margin-bottom:0.8em; font-weight:600;">${E(t.homework)}</div>
           <div style="font-size:0.8em; color:var(--ink-soft);">It is due the day before the next lesson, and the student types the answer on their page so you can review it in class. <a href="volunteer-dashboard.html?hw=${currentLesson}" target="_blank" rel="noopener" style="font-weight:700;">Assign it now (one press) →</a></div>
         </div>
@@ -1987,7 +1987,7 @@ function levelCheckSlideHTML(s){
 }
 
 function introWrapSlideHTML(){
-  const bands = [["Beginner","#1f8a5f"],["Beginner-High","#3e8f6b"],["Intermediate","#1e4e8c"],["Intermediate-High","#f2a73b"],["Advanced","#b5651d"]];
+  const bands = [["Beginner","#1f8a5f"],["Beginner-High","#3e8f6b"],["Intermediate","#d03a27"],["Intermediate-High","#f2a73b"],["Advanced","#b5651d"]];
   return `
     <div class="slide tint">
       <div class="eyebrow">WRAP-UP</div>

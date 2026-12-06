@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>反映问题 — PandaPrep Initiative</title>
+<meta name="description" content="如果有不对劲的事，请告诉我们。">
+<link rel="stylesheet" href="../site.css">
+<style>
+  .btc-logo{border-radius:50%;background:transparent;object-fit:contain;flex:none;display:inline-block;vertical-align:middle;}body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;} h1,h2,h3,h4{letter-spacing:0;} em{font-style:normal;}</style>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+.rep-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;max-width:640px;}
+.rep-card label{display:block;font-weight:700;font-size:.9rem;margin:16px 0 6px;}
+.rep-card input,.rep-card textarea{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--bg-tint,#fdf6ee);}
+.rep-card textarea{min-height:150px;resize:vertical;}
+.rep-card .help{font-size:.82rem;color:var(--ink-soft);margin-top:4px;}
+.rep-card button{margin-top:20px;}
+.rep-msg{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.92rem;display:none;}
+.rep-msg.ok{display:block;background:#e7f5ee;color:#146a48;}
+.rep-msg.bad{display:block;background:#fdecea;color:#a3312a;}
+.rep-urgent{background:#fdeee9;border:1px solid #f0cfc7;border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:.92rem;}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><img class="btc-logo" src="../logo.png" alt="" width="38" height="38"> PandaPrep Initiative</a>
+    <nav class="links"><a href="about.html">关于我们</a><a href="how-it-works.html">参加流程</a><a href="students.html">学生须知</a><a href="curriculum.html">课程内容</a><a href="faq.html">常见问题</a><a href="contact.html">联系我们</a></nav>
+    <div class="nav-ctas">
+      <a href="../index.html" class="btn btn-ghost btn-sm" lang="en">English</a>
+      <a href="../login.html?role=student&amp;lang=zh" class="btn btn-ghost btn-sm">登录</a>
+      <a href="../login.html?role=student&amp;mode=signup&amp;lang=zh" class="btn btn-primary btn-sm">学生注册</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mobile-links" id="mobileLinks"><a href="about.html">关于我们</a><a href="how-it-works.html">参加流程</a><a href="students.html">学生须知</a><a href="curriculum.html">课程内容</a><a href="faq.html">常见问题</a><a href="contact.html">联系我们</a>
+    <a href="../index.html" lang="en">English</a>
+    <a href="../login.html?role=student&amp;lang=zh">登录</a>
+    <a href="../login.html?role=student&amp;mode=signup&amp;lang=zh" class="btn btn-primary btn-sm" style="margin-top:6px;">学生注册</a>
+  </nav>
+</header>
+<section class="page-head"><div class="wrap"><span class="eyebrow">安全</span><h1>反映问题</h1><p>如果有不对劲的事，请告诉我们。可以匿名。</p></div></section>
+<section class="section"><div class="wrap"><div class="prose">
+
+<div class="rep-urgent"><b>如遇紧急危险，请先联系当地紧急服务</b>（中国大陆 110，美国 911），然后再填写本表。</div>
+<form class="rep-card" id="repForm" onsubmit="return false;">
+  <label for="r_name">你的名字（选填）</label><input type="text" id="r_name" maxlength="200" autocomplete="off">
+  <label for="r_contact">我们怎么联系你（选填）</label><input type="text" id="r_contact" maxlength="300" autocomplete="off"><div class="help">邮箱或其他联系方式。不填写则我们无法回复你。</div>
+  <label for="r_about">和谁或什么有关（选填）</label><input type="text" id="r_about" maxlength="300" placeholder="例如：某位志愿者的名字，或某节课的日期">
+  <label for="r_msg">发生了什么？</label><textarea id="r_msg" maxlength="5000"></textarea><div class="help">请尽量写清楚（至少 10 个字）。不需要证据。</div>
+  <button type="button" class="btn btn-primary" id="r_send">提交</button>
+  <div class="rep-msg" id="r_out"></div>
+</form>
+
+</div></div></section>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><img class="btc-logo" src="../logo.png" alt="" width="40" height="40"> PandaPrep Initiative</div>
+        <p class="mission-text">为中国学生提供免费的一对一英语口语练习，授课志愿者均经过我们团队的审核。</p>
+      </div>
+      <div><h5>了解更多</h5><ul>
+        <li><a href="about.html">关于我们</a></li><li><a href="how-it-works.html">参加流程</a></li>
+        <li><a href="curriculum.html">课程内容</a></li><li><a href="faq.html">常见问题</a></li></ul></div>
+      <div><h5>学生专区</h5><ul>
+        <li><a href="students.html">学生须知</a></li><li><a href="contact.html">联系我们</a></li></ul></div>
+      <div><h5>账号</h5><ul>
+        <li><a href="../login.html?role=student&amp;lang=zh">登录</a></li><li><a href="../login.html?role=student&amp;mode=signup&amp;lang=zh">学生注册</a></li>
+        <li><a href="../index.html" lang="en">English version</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 PandaPrep Initiative</span><span><a href="privacy.html">隐私政策</a> · <a href="terms.html">使用条款</a> · <a href="safety.html">安全</a> · <a href="report.html">反映问题</a></span></div>
+  </div>
+</footer>
+<script src="../site.js"></script>
+
+<script src="../supabase.js"></script>
+<script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>')</script>
+<script src="../auth-config.js"></script>
+<script>
+(function(){
+  var out = document.getElementById('r_out'), btn = document.getElementById('r_send');
+  function show(cls, t){ out.className = 'rep-msg ' + cls; out.textContent = t; }
+  btn.onclick = async function(){
+    var msg = document.getElementById('r_msg').value.trim();
+    if (msg.length < 10) return show('bad', "请多写一点，让我们能够了解情况。");
+    if (typeof supabaseClient === 'undefined' || !supabaseClient) return show('bad', "网站暂时无法提交，请发邮件到 info@pandaprepinitiative.org。");
+    btn.disabled = true; show('ok', "正在提交…");
+    try {
+      var res = await supabaseClient.rpc('submit_concern', {
+        p_name: document.getElementById('r_name').value.trim(),
+        p_contact: document.getElementById('r_contact').value.trim(),
+        p_about: document.getElementById('r_about').value.trim(),
+        p_message: msg });
+      if (res.error) { btn.disabled = false; return show('bad', "提交失败：" + res.error.message); }
+      document.getElementById('repForm').querySelectorAll('input,textarea').forEach(function(e){ e.value = ''; });
+      show('ok', "谢谢你。我们已收到，并会认真处理。");
+    } catch (e) { btn.disabled = false; show('bad', "网站暂时无法提交，请发邮件到 info@pandaprepinitiative.org。"); }
+  };
+})();
+</script>
+</body>
+</html>

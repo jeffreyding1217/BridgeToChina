@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report a concern — PandaPrep Initiative</title>
+<meta name="description" content="Tell us if something is wrong.">
+<link rel="stylesheet" href="site.css">
+<style>.btc-logo{border-radius:50%;background:transparent;object-fit:contain;flex:none;display:inline-block;vertical-align:middle;}</style>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+.rep-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;max-width:640px;}
+.rep-card label{display:block;font-weight:700;font-size:.9rem;margin:16px 0 6px;}
+.rep-card input,.rep-card textarea{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--bg-tint,#fdf6ee);}
+.rep-card textarea{min-height:150px;resize:vertical;}
+.rep-card .help{font-size:.82rem;color:var(--ink-soft);margin-top:4px;}
+.rep-card button{margin-top:20px;}
+.rep-msg{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.92rem;display:none;}
+.rep-msg.ok{display:block;background:#e7f5ee;color:#146a48;}
+.rep-msg.bad{display:block;background:#fdecea;color:#a3312a;}
+.rep-urgent{background:#fdeee9;border:1px solid #f0cfc7;border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:.92rem;}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><img class="btc-logo" src="logo.png" alt="" width="38" height="38"> PandaPrep Initiative</a>
+    <nav class="links"><a href="about.html">About</a><a href="how-it-works.html">How It Works</a><a href="volunteers.html">Volunteers</a><a href="students.html">Students</a><a href="curriculum.html">Curriculum</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+    <div class="nav-ctas">
+      <a href="zh/index.html" class="btn btn-ghost btn-sm" lang="zh-CN">中文</a>
+      <a href="login.html" class="btn btn-ghost btn-sm">Log In</a>
+      <a href="login.html?mode=signup" class="btn btn-primary btn-sm">Sign Up</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mobile-links" id="mobileLinks"><a href="about.html">About</a><a href="how-it-works.html">How It Works</a><a href="volunteers.html">Volunteers</a><a href="students.html">Students</a><a href="curriculum.html">Curriculum</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
+    <a href="zh/index.html" lang="zh-CN">中文</a>
+    <a href="login.html">Log In</a>
+    <a href="login.html?mode=signup" class="btn btn-primary btn-sm" style="margin-top:6px;">Sign Up</a>
+  </nav>
+</header>
+<section class="page-head"><div class="wrap"><span class="eyebrow">Safety</span><h1>Report a concern</h1><p>Tell us if something is wrong. You can stay anonymous.</p></div></section>
+<section class="section"><div class="wrap"><div class="prose">
+
+<div class="rep-urgent"><b>If someone is in immediate danger, contact local emergency services first</b> (110 in mainland China, 911 in the United States), then fill in this form.</div>
+<form class="rep-card" id="repForm" onsubmit="return false;">
+  <label for="r_name">Your name (optional)</label><input type="text" id="r_name" maxlength="200" autocomplete="off">
+  <label for="r_contact">How can we reach you? (optional)</label><input type="text" id="r_contact" maxlength="300" autocomplete="off"><div class="help">An email or other way to contact you. If you leave it blank we cannot reply.</div>
+  <label for="r_about">Who or what is it about? (optional)</label><input type="text" id="r_about" maxlength="300" placeholder="For example, a volunteer’s name, or the date of a lesson">
+  <label for="r_msg">What happened?</label><textarea id="r_msg" maxlength="5000"></textarea><div class="help">Please be as clear as you can (at least 10 characters). You do not need proof.</div>
+  <button type="button" class="btn btn-primary" id="r_send">Send report</button>
+  <div class="rep-msg" id="r_out"></div>
+</form>
+
+</div></div></section>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><img class="btc-logo" src="logo.png" alt="" width="40" height="40"> PandaPrep Initiative</div>
+        <p class="mission-text">Free one-on-one English conversation practice for students in China, taught by volunteers who have been reviewed by our team.</p>
+      </div>
+      <div>
+        <h5>Learn more</h5>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="curriculum.html">Curriculum</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Get involved</h5>
+        <ul>
+          <li><a href="volunteers.html">Volunteers</a></li>
+          <li><a href="students.html">Students</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Account</h5>
+        <ul>
+          <li><a href="login.html">Log In</a></li>
+          <li><a href="login.html?mode=signup">Volunteer Sign Up</a></li>
+          <li><a href="login.html?role=student&amp;mode=signup">Student Sign Up</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 PandaPrep Initiative</span><span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="safety.html">Safety</a> · <a href="report.html">Report a concern</a></span></div>
+  </div>
+</footer>
+<script src="site.js"></script>
+
+<script src="supabase.js"></script>
+<script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>')</script>
+<script src="auth-config.js"></script>
+<script>
+(function(){
+  var out = document.getElementById('r_out'), btn = document.getElementById('r_send');
+  function show(cls, t){ out.className = 'rep-msg ' + cls; out.textContent = t; }
+  btn.onclick = async function(){
+    var msg = document.getElementById('r_msg').value.trim();
+    if (msg.length < 10) return show('bad', "Please add a little more detail so we can understand.");
+    if (typeof supabaseClient === 'undefined' || !supabaseClient) return show('bad', "The form is not available right now. Please email info@pandaprepinitiative.org.");
+    btn.disabled = true; show('ok', "Sending…");
+    try {
+      var res = await supabaseClient.rpc('submit_concern', {
+        p_name: document.getElementById('r_name').value.trim(),
+        p_contact: document.getElementById('r_contact').value.trim(),
+        p_about: document.getElementById('r_about').value.trim(),
+        p_message: msg });
+      if (res.error) { btn.disabled = false; return show('bad', "Could not send: " + res.error.message); }
+      document.getElementById('repForm').querySelectorAll('input,textarea').forEach(function(e){ e.value = ''; });
+      show('ok', "Thank you. We have received your report and will look into it.");
+    } catch (e) { btn.disabled = false; show('bad', "The form is not available right now. Please email info@pandaprepinitiative.org."); }
+  };
+})();
+</script>
+</body>
+</html>

@@ -299,10 +299,11 @@
         <li>Do not record or share lessons without permission. <br><span style="color:var(--ink-soft)">未经允许，请勿录制或分享课程内容。</span></li>
         <li>If anything makes you uncomfortable, tell a parent/guardian or our team right away. <br><span style="color:var(--ink-soft)">如果有任何让你感到不舒服的事，请立刻告诉家长/监护人或我们的团队。</span></li>
       </ol>
-      <p style="font-size:.85rem;color:var(--ink-soft);margin:14px 0 0;">${bi('Please also read our','请同时阅读我们的')} <a href="zh/terms.html" target="_blank" rel="noopener">使用条款</a> · <a href="zh/privacy.html" target="_blank" rel="noopener">隐私政策</a>。</p>
+      <p style="font-size:.85rem;color:var(--ink-soft);margin:14px 0 0;">${bi('Please also read our','请同时阅读我们的')} <a href="zh/terms.html" target="_blank" rel="noopener">使用条款</a> · <a href="zh/privacy.html" target="_blank" rel="noopener">隐私政策</a> · <a href="zh/safety.html" target="_blank" rel="noopener">安全说明</a>。如有问题，可以随时<a href="zh/report.html" target="_blank" rel="noopener">反映问题</a>。</p>
       <label class="consent-row"><input type="checkbox" id="c_rules" ${app.consent_rules ? 'checked' : ''}><span>I have read these rules and I agree to follow them. · 我已阅读并同意遵守这些规则。</span></label>
       ${minor ? `<label class="consent-row"><input type="checkbox" id="c_guardian" ${app.consent_guardian ? 'checked' : ''}><span>My parent/guardian knows about this program and agrees to me taking part. · 我的家长/监护人了解本项目并同意我参加。</span></label>
-      <div class="help">Our team may email your guardian to confirm. · 我们的团队可能会发邮件向你的监护人确认。</div>` : ''}
+      <div class="help">Our team may contact your guardian to confirm. A parent or guardian should be nearby during lessons. · 我们的团队可能会联系你的监护人确认。上课时请家长/监护人尽量在旁边。</div>` : ''}
+      <label class="consent-row"><input type="checkbox" id="c_data" ${app.data_consent ? 'checked' : ''}><span>I understand that my information (and my guardian's, if I am under 18) is stored on servers outside mainland China, and I agree. · 我了解我的信息（未满18岁时包括监护人的信息）会存储在中国大陆以外的服务器上，并表示同意。</span></label>
       ${msgBox('consentMsg')}
       <div class="actions"><button class="btn btn-ghost" onclick="stepIndex=3; render();">Back · 返回</button><button class="btn btn-primary" id="consentContinue">I Agree · 我同意</button></div></div>`;
   }
@@ -427,7 +428,8 @@
         const guardian = minor ? document.getElementById('c_guardian').checked : null;
         if (!rules) return showMsg('consentMsg', 'Please tick the box to agree to the rules. 请勾选同意规则。');
         if (minor && !guardian) return showMsg('consentMsg', 'A parent/guardian must agree. 需要家长/监护人同意。');
-        if (await saveApplication({ consent_rules: true, consent_guardian: guardian, consent_at: new Date().toISOString() }, 'consent_complete')) { stepIndex = 5; render(); }
+        if (!document.getElementById('c_data').checked) return showMsg('consentMsg', 'Please tick the box about where your information is stored. 请勾选关于信息存储位置的选项。');
+        if (await saveApplication({ consent_rules: true, consent_guardian: guardian, data_consent: true, consent_at: new Date().toISOString() }, 'consent_complete')) { stepIndex = 5; render(); }
       };
     }
 

@@ -64,15 +64,15 @@ const STATUS_LABELS = {
   needs_additional_training:'Needs Additional Training', not_approved:'Not Approved', suspended:'Suspended'
 };
 const root = document.getElementById('root');
-let apps = [], students = [], mode = 'volunteers', filter = 'submitted', session;
+let apps = [], students = [], mode = 'volunteers', filter = 'submitted', session, concernsNew = 0;
 
 function modeToggle(){
-  return `<div class="filters" style="margin:0 0 6px;"><div class="chip ${mode==='volunteers'?'on':''}" data-mode="volunteers">Volunteers</div><div class="chip ${mode==='students'?'on':''}" data-mode="students">Students</div><div class="chip ${mode==='matches'?'on':''}" data-mode="matches">Matches</div><div class="chip ${mode==='hours'?'on':''}" data-mode="hours">Hours</div></div>`;
+  return `<div class="filters" style="margin:0 0 6px;"><div class="chip ${mode==='volunteers'?'on':''}" data-mode="volunteers">Volunteers</div><div class="chip ${mode==='students'?'on':''}" data-mode="students">Students</div><div class="chip ${mode==='matches'?'on':''}" data-mode="matches">Matches</div><div class="chip ${mode==='hours'?'on':''}" data-mode="hours">Hours</div><div class="chip ${mode==='concerns'?'on':''}" data-mode="concerns">Concerns${concernsNew ? ' <b style="color:#d93025">(' + concernsNew + ' new)</b>' : ''}</div></div>`;
 }
 function wireMode(){
   root.querySelectorAll('[data-mode]').forEach(c => c.onclick = () => {
     mode = c.dataset.mode; filter = 'submitted';
-    if (mode === 'students') loadStudents(); else if (mode === 'matches') loadMatches(); else if (mode === 'hours') loadHours(); else loadList();
+    if (mode === 'students') loadStudents(); else if (mode === 'matches') loadMatches(); else if (mode === 'hours') loadHours(); else if (mode === 'concerns') loadConcerns(); else loadList();
   });
 }
 function esc(t){ return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -87,6 +87,7 @@ async function init(){
   if (!me || !me.is_admin){
     root.innerHTML = '<div class="panel"><h3>Not authorized</h3><p>This page is for administrators only. To make an account an admin, run this in the Supabase SQL Editor: <code>update profiles set is_admin = true where id = \'USER-ID\';</code></p></div>'; return;
   }
+  try { const c = await supabaseClient.from('concerns').select('id', { count: 'exact', head: true }).eq('status', 'new'); if (!c.error) concernsNew = c.count || 0; } catch (e) {}
   // Links in notification emails look like admin.html#app=<id> or admin.html#student=<id>
   const deep = location.hash.match(/^#(app|student)=([0-9a-fA-F-]{36})$/);
   if (deep && deep[1] === 'student') { mode = 'students'; await loadStudents(); await openStudent(deep[2].toLowerCase()); }
@@ -176,6 +177,7 @@ async function openApp(id){
         if (!a.guardian_email) out.push('Volunteer is under 18 and no parent/guardian email is on file.');
         out.push('Under-18 volunteer (age ' + va + '): match only with students under 18, and consider confirming permission with the guardian by email before approving.');
       }
+      if (!a.conduct_accepted) out.push('The Volunteer Code of Conduct has not been accepted (applications started before it was added will not have it). Ask the volunteer to read and accept it before approving.');
       return out.map(f => `<div class="flag" style="margin-top:12px;">⚠ ${esc(f)}</div>`).join('');
     })()}
     <div class="panel" style="margin-top:16px;"><h3>Decision</h3>
@@ -340,7 +342,8 @@ async function openStudent(id){
     ${minor || a.guardian_name ? `<div class="panel"><h3>Parent / Guardian</h3><div class="grid">
       <div><span>Name:</span>${esc(a.guardian_name)}</div><div><span>Relationship:</span>${esc(a.guardian_relationship)}</div>
       <div><span>Email:</span>${esc(a.guardian_email)}</div><div><span>Phone:</span>${esc(a.guardian_phone)}</div>
-      <div><span>Guardian consent ticked:</span>${yn(a.consent_guardian)}</div><div><span>Consent recorded:</span>${a.consent_at ? new Date(a.consent_at).toLocaleString() : '—'}</div></div>
+      <div><span>Guardian consent ticked:</span>${yn(a.consent_guardian)}</div><div><span>Consent recorded:</span>${a.consent_at ? new Date(a.consent_at).toLocaleString() : '—'}</div>
+      <div><span>Agreed to data stored outside China:</span>${yn(a.data_consent)}</div></div>
       <div style="font-size:.78rem;color:var(--ink-soft);margin-top:8px;">A ticked box is not verified consent. Consider confirming with the guardian by email before approving a minor.</div></div>` : ''}
 
     <div class="panel"><h3>Goals &amp; Availability</h3><div class="grid">
@@ -537,6 +540,43 @@ function openMatch(id){
 }
 
 let reports = [], hrFilter = 'pending';
+let concerns = [], cnFilter = 'new';
+async function loadConcerns(){
+  const r = await supabaseClient.from('concerns').select('*').order('created_at', { ascending: false });
+  if (r.error){
+    root.innerHTML = modeToggle() + '<div class="panel"><h3>Could not load concerns</h3><p></p></div>';
+    root.querySelector('.panel p').textContent = (/does not exist|schema cache/.test(r.error.message || '') ? 'The concerns table was not found. Run QUERY 12 in Supabase. ' : '') + 'Details: ' + (r.error.message || '');
+    wireMode(); return;
+  }
+  concerns = r.data || []; concernsNew = concerns.filter(x => x.status === 'new').length;
+  renderConcerns();
+}
+function renderConcerns(){
+  const shown = concerns.filter(x => x.status === cnFilter);
+  const counts = st => concerns.filter(x => x.status === st).length;
+  root.innerHTML = modeToggle() + `<h1>Reported concerns</h1>
+    <p style="color:var(--ink-soft);margin:0 0 12px;">Anyone can send a report from the Safety and Report pages, and they can stay anonymous. Read each one, follow up, then mark it handled. If a child may be in danger, contact local emergency services.</p>
+    <div class="filters">${['new','handled'].map(st => `<div class="chip ${cnFilter === st ? 'on' : ''}" data-cn="${st}">${st[0].toUpperCase() + st.slice(1)} (${counts(st)})</div>`).join('')}</div>
+    ${shown.length ? shown.map(x => `<div class="panel" data-cid="${x.id}">
+      <div style="font-size:.85rem;color:var(--ink-soft);">${esc(new Date(x.created_at).toLocaleString())} · From: ${esc(x.reporter_name || 'anonymous')} · Contact: ${esc(x.reporter_contact || 'not given')}${x.reporter_id ? ' · (logged-in user)' : ''}</div>
+      <div style="margin:6px 0;"><b>About:</b> ${esc(x.about || '(not given)')}</div>
+      <div style="margin:6px 0;white-space:pre-wrap;">${esc(x.message)}</div>
+      <input type="text" class="cNote" placeholder="Your note: what you did (optional)" value="${esc(x.admin_note)}" style="width:100%;margin-bottom:8px;">
+      ${x.status === 'new' ? '<button class="btn green cDone">Mark handled</button>' : '<button class="btn ghost cBack">Back to new</button>'}
+    </div>`).join('') : '<div class="panel">Nothing here.</div>'}`;
+  wireMode();
+  root.querySelectorAll('[data-cn]').forEach(c => c.onclick = () => { cnFilter = c.dataset.cn; renderConcerns(); });
+  root.querySelectorAll('[data-cid]').forEach(card => {
+    const id = card.dataset.cid;
+    const act = async st => {
+      const { error } = await supabaseClient.from('concerns').update({ status: st, admin_note: card.querySelector('.cNote').value }).eq('id', id);
+      if (error){ alert('Could not save: ' + error.message); return; }
+      loadConcerns();
+    };
+    const d = card.querySelector('.cDone'); if (d) d.onclick = () => act('handled');
+    const b = card.querySelector('.cBack'); if (b) b.onclick = () => act('new');
+  });
+}
 async function loadHours(){
   const [r, a] = await Promise.all([
     supabaseClient.from('lesson_reports').select('*').order('created_at', { ascending: false }),

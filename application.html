@@ -386,6 +386,11 @@
         ${q('f_scenario_2','A student is very quiet and doesn\'t want to participate. How would you respond?', app.scenario_2)}
         ${q('f_scenario_3','You realize a student has misunderstood something you said. What would you do?', app.scenario_3)}
         ${q('f_scenario_4','A student asks you a question and you don\'t know the answer. What should you do?', app.scenario_4)}
+        <div style="margin-top:22px;padding:16px 18px;background:var(--tint);border-radius:12px;border:1px solid var(--line);">
+          <div style="font-weight:700;margin-bottom:6px;">Volunteer Code of Conduct <span style="color:#d93025">*</span></div>
+          <div class="help" style="margin:0 0 8px;">Our students are often children, so these rules matter. Please read the <a href="conduct.html" target="_blank" rel="noopener">Volunteer Code of Conduct</a> (and our <a href="safety.html" target="_blank" rel="noopener">Safety page</a>) before you continue.</div>
+          <label class="consent-row"><input type="checkbox" id="c_conduct" ${app.conduct_accepted ? 'checked' : ''}><span>I have read the Volunteer Code of Conduct and I agree to follow it, including keeping all contact on the program's channels.</span></label>
+        </div>
         <div id="scenMsg" class="status-msg"></div>
         <div class="actions">
           <button class="btn btn-ghost" onclick="stepIndex=5; render();">Back</button>
@@ -690,10 +695,12 @@
     if (step === 'scenarios') {
       document.getElementById('scenContinue').onclick = async () => {
         if (!validate('scenMsg', [{id:'f_scenario_1',label:'Scenario 1',sentences:3},{id:'f_scenario_2',label:'Scenario 2',sentences:3},
-          {id:'f_scenario_3',label:'Scenario 3',sentences:3},{id:'f_scenario_4',label:'Scenario 4',sentences:3}])) return;
+          {id:'f_scenario_3',label:'Scenario 3',sentences:3},{id:'f_scenario_4',label:'Scenario 4',sentences:3},
+          {id:'c_conduct',checkbox:true,label:'Tick the box to accept the Volunteer Code of Conduct'}])) return;
         const fields = {
           scenario_1: val('f_scenario_1'), scenario_2: val('f_scenario_2'),
           scenario_3: val('f_scenario_3'), scenario_4: val('f_scenario_4'),
+          conduct_accepted: true, conduct_accepted_at: new Date().toISOString(),
         };
         if (await saveApplication(fields, 'scenarios_complete')) { stepIndex = 7; render(); }
       };
